@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Missão de Inteligência Artificial</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #0f172a;
+color: #fff;
+text-align: center;
+padding: 20px;
+}
+h1 {
+color: #38bdf8;
+}
+.container {
+background-color: #1e293b;
+padding: 20px;
+border-radius: 10px;
+max-width: 500px;
+margin: auto;
+}
+label {
+display: block;
+margin-top: 15px;
+text-align: left;
+}
+input, select, button {
+width: 100%;
+padding: 10px;
+margin-top: 5px;
+border-radius: 5px;
+border: none;
+}
+button {
+background-color: #38f84e;
+color: #000;
+font-weight: bold;
+cursor: pointer;
+}
+button:hover {
+background-color: hsl(142, 89%, 48%);
+}
+.resultado {
+margin-top: 20px;
+padding: 15px;
+background-color: hsl(134, 25%, 27%);
+border-radius: 8px;
+display: none;
+}
+</style>
+</head>
+<body>
+
+<h1>Missão de Inteligência Artificial</h1>
+<div class="container">
+<label>Nome do Agente:</label>
+<input type="text" id="agente">
+
+<label>Nome da IA:</label>
+<input type="text" id="ia">
+
+<label>Objetivo da Missão:</label>
+<input type="text" id="objetivo">
+
+<label>Nível de Risco:</label>
+<select id="risco">
+<option value="">Selecione...</option>
+<option value="baixo">Baixo</option>
+<option value="médio">Médio</option>
+<option value="alto">Alto</option>
+</select>
+
+<button onclick="iniciarMissao()">Iniciar Missão</button>
+
+<div class="resultado" id="resultado"></div>
+</div>
+
+<script>
+function iniciarMissao() {
+let agente = document.getElementById("agente").value;
+let ia = document.getElementById("ia").value;
+let objetivo = document.getElementById("objetivo").value;
+let risco = document.getElementById("risco").value;
+
+if (!agente || !ia || !objetivo || !risco) {
+alert("Por favor, preencha todos os campos!");
+return;
+}
+
+let mensagem = `<strong>Agente ${agente}</strong>, sua missão é: ${objetivo}.<br>`;
+mensagem += `Você contará com a ajuda da IA <strong>${ia}</strong>.<br>`;
+
+if (risco === "baixo") {
+mensagem += "Risco baixo: Não subestime os desafios!";
+} else if (risco === "médio") {
+mensagem += "Risco médio: Prepare-se para surpresas!";
+} else if (risco === "alto") {
+mensagem += "Risco alto: Máxima atenção é essencial!";
+}
+
+let resultadoDiv = document.getElementById("resultado");
+resultadoDiv.innerHTML = mensagem + "<br><br>Missão iniciada com sucesso!";
+resultadoDiv.style.display = "block";
+}
+</script>
+
+</body>
+</html>
